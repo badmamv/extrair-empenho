@@ -97,13 +97,13 @@ const FileMonitor = () => {
   const getStatusIcon = (status: ProcessedFile['status']) => {
     switch (status) {
       case 'completed':
-        return <CheckCircle className="h-4 w-4 text-green-500" />;
+        return <CheckCircle className="h-4 w-4 text-yellow-400" />;
       case 'error':
         return <AlertCircle className="h-4 w-4 text-red-500" />;
       case 'processing':
-        return <RefreshCw className="h-4 w-4 text-blue-500 animate-spin" />;
+        return <RefreshCw className="h-4 w-4 text-yellow-400 animate-spin" />;
       default:
-        return <Clock className="h-4 w-4 text-yellow-500" />;
+        return <Clock className="h-4 w-4 text-gray-400" />;
     }
   };
 
@@ -134,9 +134,9 @@ const FileMonitor = () => {
   };
 
   return (
-    <Card className="w-full">
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="flex items-center gap-2">
+    <Card className="w-full bg-gray-900 border-gray-800">
+      <CardHeader className="flex flex-row items-center justify-between bg-gray-900 border-b border-gray-800">
+        <CardTitle className="flex items-center gap-2 text-yellow-400">
           <Folder className="h-5 w-5" />
           Monitor de Pasta - Google Drive
         </CardTitle>
@@ -145,6 +145,7 @@ const FileMonitor = () => {
             onClick={addNewFiles}
             variant="outline"
             size="sm"
+            className="border-gray-700 text-white hover:bg-gray-800"
           >
             Adicionar Arquivos de Teste
           </Button>
@@ -153,6 +154,7 @@ const FileMonitor = () => {
               onClick={stopMonitoring}
               variant="destructive"
               size="sm"
+              className="bg-red-700 hover:bg-red-800"
             >
               Parar Monitoramento
             </Button>
@@ -161,29 +163,30 @@ const FileMonitor = () => {
               onClick={startMonitoring}
               variant="default"
               size="sm"
+              className="bg-yellow-500 text-gray-900 hover:bg-yellow-600"
             >
               Iniciar Monitoramento
             </Button>
           )}
         </div>
       </CardHeader>
-      <CardContent>
+      <CardContent className="bg-gray-900">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
-              <Badge variant="outline" className="flex items-center gap-1">
+              <Badge variant="outline" className="flex items-center gap-1 border-gray-700 text-gray-300">
                 <Clock className="h-3 w-3" />
                 Pendente: {files.filter(f => f.status === 'pending').length}
               </Badge>
-              <Badge variant="outline" className="flex items-center gap-1">
+              <Badge variant="outline" className="flex items-center gap-1 border-gray-700 text-gray-300">
                 <RefreshCw className="h-3 w-3" />
                 Processando: {files.filter(f => f.status === 'processing').length}
               </Badge>
-              <Badge variant="outline" className="flex items-center gap-1">
+              <Badge variant="outline" className="flex items-center gap-1 border-gray-700 text-gray-300">
                 <CheckCircle className="h-3 w-3" />
                 Concluído: {files.filter(f => f.status === 'completed').length}
               </Badge>
-              <Badge variant="outline" className="flex items-center gap-1">
+              <Badge variant="outline" className="flex items-center gap-1 border-gray-700 text-gray-300">
                 <AlertCircle className="h-3 w-3" />
                 Erro: {files.filter(f => f.status === 'error').length}
               </Badge>
@@ -197,14 +200,15 @@ const FileMonitor = () => {
             }}
             disabled={files.filter(f => f.status === 'pending').length === 0 || isLoading}
             size="sm"
+            className="bg-yellow-500 text-gray-900 hover:bg-yellow-600"
           >
             Processar Pendentes
           </Button>
         </div>
         
-        <ScrollArea className="h-[400px] w-full rounded-md border p-4">
+        <ScrollArea className="h-[400px] w-full rounded-md border border-gray-800 bg-gray-900 p-4">
           {files.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-full text-muted-foreground">
+            <div className="flex flex-col items-center justify-center h-full text-gray-500">
               <Folder className="h-12 w-12 mb-4" />
               <p>Nenhum arquivo encontrado</p>
               <p className="text-sm mt-2">Inicie o monitoramento para detectar novos arquivos</p>
@@ -214,21 +218,19 @@ const FileMonitor = () => {
               {files.map((file) => (
                 <div 
                   key={file.id} 
-                  className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors"
+                  className="flex items-center justify-between p-4 border border-gray-800 rounded-lg bg-gray-800 hover:bg-gray-700/50 transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <FileText className="h-5 w-5 text-muted-foreground" />
+                    <FileText className="h-5 w-5 text-yellow-400" />
                     <div>
-                      <p className="font-medium">{file.name}</p>
+                      <p className="font-medium text-white">{file.name}</p>
                       <div className="flex items-center gap-2 mt-1">
-                        <Badge variant={getStatusVariant(file.status)}>
-                          <div className="flex items-center gap-1">
-                            {getStatusIcon(file.status)}
-                            {getStatusText(file.status)}
-                          </div>
+                        <Badge variant={getStatusVariant(file.status)} className="flex items-center gap-1">
+                          {getStatusIcon(file.status)}
+                          {getStatusText(file.status)}
                         </Badge>
                         {file.processedAt && (
-                          <span className="text-xs text-muted-foreground">
+                          <span className="text-xs text-gray-400">
                             {file.processedAt.toLocaleTimeString()}
                           </span>
                         )}
@@ -238,15 +240,15 @@ const FileMonitor = () => {
                   
                   <div className="flex items-center gap-4">
                     {file.status === 'completed' && (
-                      <div className="text-sm text-muted-foreground">
-                        <div>NE: {file.ne}</div>
-                        <div>NC: {file.nc}</div>
-                        <div>Valor: R$ {file.valor}</div>
+                      <div className="text-sm text-gray-300">
+                        <div>NE: <span className="text-yellow-400">{file.ne}</span></div>
+                        <div>NC: <span className="text-yellow-400">{file.nc}</span></div>
+                        <div>Valor: <span className="text-yellow-400">R$ {file.valor}</span></div>
                       </div>
                     )}
                     
                     {file.status === 'error' && (
-                      <div className="text-sm text-red-500">
+                      <div className="text-sm text-red-400">
                         {file.error}
                       </div>
                     )}
@@ -254,6 +256,7 @@ const FileMonitor = () => {
                     {file.status === 'pending' && (
                       <Button 
                         size="sm"
+                        className="bg-yellow-500 text-gray-900 hover:bg-yellow-600"
                         onClick={() => processFile(file.id)}
                       >
                         Processar
