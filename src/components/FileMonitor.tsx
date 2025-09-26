@@ -145,7 +145,7 @@ const FileMonitor = () => {
             onClick={addNewFiles}
             variant="outline"
             size="sm"
-            className="border-gray-700 text-white hover:bg-gray-800"
+            className="bg-blue-900 text-white hover:bg-blue-800 border-blue-700"
           >
             Adicionar Arquivos de Teste
           </Button>
